@@ -2,7 +2,7 @@
 
 # CS3 Pair Assessment: Fare System
 
-# Authors: Buta, Keziah Eleanor V.
+# Authors: Buta, Keziah Eleanor V.  Castanos, Leica Therese A.
 
 # Section: Cesium
 
