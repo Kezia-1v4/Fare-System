@@ -1,43 +1,41 @@
-# Fare-System
-
 # CS3 Pair Assessment: Fare System
-
-# Authors: Buta, Keziah Eleanor V.  Castanos, Leica Therese A.
-
-# Section: Cesium
-
+# Authors: Buta Keziah Eleanor V, Castanos Leica Therese A
+# Section: 9Cesium
 from abc import ABC, abstractmethod
-    
+
+
 class Vehicle(ABC):
     """Abstract base class for every public vehicle."""
-def __init__(self, plate_number, capacity):
-    self.__plate_number = plate_number
-    self.__capacity = capacity
 
-def get_plate_number(self):
-    return self.__plate_number
-
-def set_plate_number(self, plate_number):
-    self.__plate_number = plate_number
-
-def get_capacity(self):
-    return self.__capacity
-
-def set_capacity(self, capacity):
-    if isinstance(capacity, int) and capacity > 0:
+    def __init__(self, plate_number, capacity):
+        self.__plate_number = plate_number
         self.__capacity = capacity
-    else:
-        print("Invalid capacity.")
 
-@abstractmethod
-def compute_fare(self, distance_km):
-    pass
+    def get_plate_number(self):
+        return self.__plate_number
 
-@abstractmethod
-def describe(self):
-    pass
+    def set_plate_number(self, plate_number):
+        self.__plate_number = plate_number
+
+    def get_capacity(self):
+        return self.__capacity
+
+    def set_capacity(self, capacity):
+        if isinstance(capacity, int) and not isinstance(capacity, bool) and capacity > 0:
+            self.__capacity = capacity
+        else:
+            print("Invalid capacity.")
+
+    @abstractmethod
+    def compute_fare(self, distance_km):
+        pass
+
+    @abstractmethod
+    def describe(self):
+        pass
+
+
 # ===== Jeepney class (Developer A) =====
-
 class Jeepney(Vehicle):
 
     def __init__(self, plate_number, capacity, route):
@@ -59,8 +57,8 @@ class Jeepney(Vehicle):
     def describe(self):
         return f"Jeepney {self.get_plate_number()} | Route: {self.__route} | Seats: {self.get_capacity()}"
 
-# ===== Tricycle class (Developer B) =====
 
+# ===== Tricycle class (Developer B) =====
 class Tricycle(Vehicle):
 
     def __init__(self, plate_number, capacity, barangay):
@@ -77,21 +75,19 @@ class Tricycle(Vehicle):
         if distance_km <= 2:
             return 20.00
         else:
-            return 20.00 + (distance_km - 2) * 5.00
+            return round(20.00 + (distance_km - 2) * 5.00, 2)
 
     def describe(self):
         return f"Tricycle {self.get_plate_number()} | Barangay: {self.__barangay} | Seats: {self.get_capacity()}"
 
 
 # ===== Test code (Part 6 only) =====
-
-trike = Tricycle("TRX 108", 3, "San Isidro")
-
-print(trike.describe())
-print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
-print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
 jeep = Jeepney("NXT 4521", 22, "Cubao - Quiapo")
+trike = Tricycle("TRX 108", 3, "San Isidro")
 
 print(jeep.describe())
 print(f"Jeepney fare, 3 km: {jeep.compute_fare(3):.2f}")
 print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
+print(trike.describe())
+print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
+print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
